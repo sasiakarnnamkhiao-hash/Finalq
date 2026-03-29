@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEOWBLUE - Official</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Kanit', 'sans-serif'] },
+                    colors: {
+                        meow: {
+                            bg: '#F0F9FF',
+                            primary: '#4A90E2',
+                            primaryDark: '#1A1B35',
+                            glass: 'rgba(255, 255, 255, 0.45)',
+                            textDark: '#2C3E50',
+                        }
+                    },
+                    animation: {
+                        'cloud-drift': 'cloudDrift 40s linear infinite',
+                        'float': 'float 5s ease-in-out infinite',
+                        'sparkle': 'sparkle 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        cloudDrift: { '0%': { backgroundPosition: '0% 0%' }, '100%': { backgroundPosition: '100% 100%' } },
+                        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-15px)' } },
+                        sparkle: { '0%, 100%': { opacity: 0.5, transform: 'scale(1)' }, '50%': { opacity: 1, transform: 'scale(1.2)' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F0F9FF; overflow-x: hidden; }
+        .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M83.4 38.8 Q78.6 33.6 72 35 L69 31.8 Q64 26.6 57 28 L54 24.8 Q48.8 20 42.2 21.4 L39.2 18.2 Q34 13.2 27 14.6 L24 11.4 Q18.8 6.6 12.2 8 L9.2 4.8 L6 8' fill='%23FFFFFF' fill-opacity='0.6'%3E%3C/path%3E%3C/svg%3E");
+            animation: cloud-drift 60s linear infinite;
+        }
+        /* เทคนิคทำให้แบนเนอร์เนียน: Masking Gradient */
+        .banner-mask {
+            -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+            mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+        }
+        .super-glass {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 10px 40px rgba(74, 144, 226, 0.1);
+            border-radius: 35px;
+        }
+        .inner-dashed {
+            border: 1.5px dashed rgba(74, 144, 226, 0.2);
+            border-radius: 25px;
+        }
+        ::-webkit-scrollbar { width: 0px; }
+    </style>
+</head>
+<body class="antialiased font-sans flex justify-center bg-pattern">
+
+    <main class="w-full max-w-[480px] min-h-screen relative z-10 bg-white/30 shadow-2xl sm:my-8 sm:rounded-[50px] overflow-hidden border border-white/50 pb-20">
+        
+        <div class="relative w-full">
+            <div class="banner-mask overflow-hidden">
+                <img src="ไม่มีชื่อ 1040_20260329181709.png" alt="Banner" class="w-full h-auto transform hover:scale-105 transition-transform duration-700">
+            </div>
+            <div class="absolute -bottom-6 left-0 w-full flex justify-around px-10 z-30 pointer-events-none">
+                <i class="fa-solid fa-cloud text-white text-5xl opacity-80 animate-float"></i>
+                <i class="fa-solid fa-cloud text-white text-3xl opacity-60 animate-float" style="animation-delay: 2s;"></i>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-meow-bg/20"></div>
+        </div>
+
+        <header class="pt-10 pb-8 px-6 text-center relative">
+            <h1 class="text-4xl font-bold text-meow-primaryDark mb-2 tracking-tight drop-shadow-sm flex justify-center items-center gap-2">
+                <i class="fa-solid fa-sparkles text-meow-primary text-sm animate-sparkle"></i>
+                MEOWBLUE
+                <i class="fa-solid fa-sparkles text-meow-primary text-sm animate-sparkle" style="animation-delay: 1.5s;"></i>
+            </h1>
+            <p class="text-[15px] text-meow-textDark/80 leading-relaxed px-6">
+                ยินดีต้อนรับสู่ร้าน MEOWBLUE ค้าบ <br> 
+                สนใจบริการไหนสอบถามโดยการ DM ได้เลยน้า ✨💙
+            </p>
+            <div class="mt-4 inline-block px-5 py-1.5 bg-white/60 border border-blue-100 rounded-full text-[11px] text-meow-primary font-bold shadow-sm">
+                รบกวนอ่านป้ายก่อนตัดสินใจสั่งซื้อน้า
+            </div>
+        </header>
+
+        <div class="px-6 space-y-6">
+            <a href="https://docs.google.com/spreadsheets/d/1okyxGAIVsUmdGXqoGklUjzL4qF03zT7O8Us_cXs4WV0/edit?usp=drivesdk" 
+               target="_blank" 
+               class="flex items-center justify-between bg-meow-primaryDark text-white p-5 rounded-full shadow-lg shadow-blue-900/20 hover:bg-meow-primary transition-all duration-300 group">
+                <span class="font-bold flex items-center gap-3">
+                    <i class="fa-solid fa-clipboard-list text-lg"></i> ตรวจสอบคิว & อัปเดตสินค้า
+                </span>
+                <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform"></i>
+            </a>
+
+            <div class="super-glass p-1.5 shadow-cloud transform hover:-rotate-1 transition-transform duration-300">
+                <img src="ไม่มีชื่อ 388_20260329180800.png" alt="Full Rules" class="w-full rounded-[30px] border-2 border-white">
+            </div>
+            <p class="text-center text-[10px] text-meow-textDark/50 italic">ตรวจสอบรายละเอียดฉบับเต็มจากป้ายด้านบนนะคะ</p>
+        </div>
+
+        <div class="px-5 mt-10 space-y-6">
+            
+            <div class="super-glass p-2">
+                <div class="inner-dashed p-5">
+                    <h3 class="font-bold text-meow-primary mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-truck-fast text-sm"></i> รายละเอียดค่าจัดส่ง
+                    </h3>
+                    <div class="space-y-4 text-[13.5px] text-meow-textDark">
+                        <div class="bg-blue-50/60 p-4 rounded-2xl border border-blue-100">
+                            <p class="font-bold text-blue-700 mb-1 italic">🚢 ต่างประเทศ (เรือ/เครื่อง/รถ)</p>
+                            <p>เริ่มต้น 100 - 400฿ + (ตามร้านพรี)</p>
+                            <p class="text-[11px] mt-2 text-meow-textDark/70">**กรณีตี้หาร: หารตามจำนวนชิ้น (เช่น 100฿ หาร 10 ชิ้น = 10฿/ชิ้น)</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-white/80 p-3 rounded-2xl border border-white text-center">
+                                <p class="text-[10px] text-meow-textDark/60 uppercase font-bold">EMS</p>
+                                <p class="text-lg font-black text-meow-primary">50฿</p>
+                            </div>
+                            <div class="bg-white/80 p-3 rounded-2xl border border-white text-center">
+                                <p class="text-[10px] text-meow-textDark/60 uppercase font-bold">ลทบ</p>
+                                <p class="text-lg font-black text-meow-primary">30฿</p>
+                            </div>
+                        </div>
+                        <div class="text-[12px] space-y-2 pl-2 border-l-2 border-blue-200">
+                            <p>• ตีลังกาไม้: +60-100฿ ตามขนาด</p>
+                            <p class="text-red-500 font-bold">• หากแพ็คแล้วสั่งเพิ่ม: ต้องจ่ายค่าส่งใหม่ (เพราะต้องแกะแพ็คใหม่ทั้งหมดครับ)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="super-glass p-2">
+                <div class="inner-dashed p-5">
+                    <h3 class="font-bold text-meow-primary mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-wallet text-sm"></i> มัดจำ & เงื่อนไข
+                    </h3>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-sm p-3 bg-white/40 rounded-xl">
+                            <span>ยอด 200 - 900</span> <span class="font-bold">มัดจำ 70%</span>
+                        </div>
+                        <div class="flex justify-between text-sm p-3 bg-white/40 rounded-xl">
+                            <span>ยอด 1K - 3K</span> <span class="font-bold">มัดจำ 50%</span>
+                        </div>
+                    </div>
+                    <div class="bg-red-500 text-white p-4 rounded-2xl text-center shadow-lg shadow-red-200">
+                        <p class="font-black text-sm uppercase">ยกเลิก / เลยเวลา = ไม่คืนเงินทุกกรณี</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="pt-8 px-2">
+                <h3 class="text-center font-bold text-meow-primaryDark mb-5 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-comment-dots text-meow-primary"></i> ช่องทางติดต่อ
+                </h3>
+                <div class="space-y-3">
+                    <a href="https://www.facebook.com/share/1CfrrKLaeu/?mibextid=wwXIfr" target="_blank" class="super-glass p-4 flex items-center gap-4 hover:scale-[1.02] transition-transform">
+                        <div class="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center text-white text-2xl">
+                            <i class="fa-brands fa-facebook"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-meow-textDark/60 font-bold uppercase">Official Facebook</p>
+                            <p class="font-bold text-meow-textDark text-sm">คุณบลู (มะเหมี่ยว บลูอาย)</p>
+                        </div>
+                    </a>
+                    <div class="super-glass p-4 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-meow-primaryDark rounded-2xl flex items-center justify-center text-white text-2xl">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-meow-textDark/60 font-bold uppercase">Payment Options</p>
+                            <p class="font-bold text-meow-textDark text-sm">พร้อมเพย์ / Mobile Banking</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="mt-20 text-center px-10">
+            <p class="text-meow-textDark/40 text-[11px] leading-relaxed italic">
+                ขอบคุณที่แวะมาอ่านรายละเอียดน้า <br>
+                ยินดีให้บริการเสมอครับ 💙☁️
+            </p>
+            <div class="mt-6 flex justify-center gap-4 text-meow-primary/20">
+                <i class="fa-solid fa-cloud animate-float"></i>
+                <i class="fa-solid fa-heart animate-pulse"></i>
+                <i class="fa-solid fa-cat animate-float" style="animation-delay: 1s;"></i>
+            </div>
+        </footer>
+
+    </main>
+
+</body>
+</html>
